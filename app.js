@@ -20,13 +20,13 @@ function createCard(item){
     card.className = "card"
 
     const title = document.createElement("h2")
-    title.textContent = item.class
+    title.textContent = item.name
 
     const category = document.createElement("p")
     category.className = "category"
     category.textContent = "หมวด: " + item.category
 
-    const status = document.createElement("p")
+    const status = document.createElement("span")
     status.className = "status" + item.status
     status.textContent = item.status === "available" ? "ว่าง" : "ถูกยืม"
 
@@ -40,3 +40,18 @@ function render(list){
 }
 
 render(equipments)
+
+// ---------- P3: ค้นหา ----------
+
+const searchInput = document.querySelector("#search")
+
+function applyFilters(){
+    const keyword = searchInput.value.trim().toLowerCase()
+    const result = equipments.filter((item) => 
+    item.name.toLowerCase().includes(keyword))
+    render(result)
+}
+
+searchInput.addEventListener("input", applyFilters)
+
+applyFilters()
